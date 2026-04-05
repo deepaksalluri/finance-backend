@@ -40,7 +40,7 @@ public class DashboardService {
   Map<String, Object> res = new HashMap<>();
   res.put("income", income);
   res.put("expense", expense);
-  res.put("balance", income - expense); //
+  res.put("balance", income - expense); 
   res.put("categoryTotals", categoryTotals);
 
   return res;
