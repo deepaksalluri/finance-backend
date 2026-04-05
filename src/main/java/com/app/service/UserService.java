@@ -21,4 +21,8 @@ public class UserService {
     public List<User> getAll(){
         return repo.findAll();
     }
+    public User findByUsername(String username){
+        return repo.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
 }

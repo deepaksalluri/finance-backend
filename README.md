@@ -2,7 +2,7 @@
 
 ## 📌 Overview
 
-This project is a backend system designed to manage financial records with secure role-based access control and dashboard analytics. It demonstrates clean architecture, REST API design, and real-world backend concepts such as authentication, authorization, and data processing.
+This project is a backend system for managing financial records with secure role-based access control and dashboard analytics. It demonstrates clean architecture, REST API design, JWT authentication, and real-world backend practices.
 
 ---
 
@@ -21,25 +21,29 @@ This project is a backend system designed to manage financial records with secur
 
 Client → Controller → Service → Repository → Database
 
-* **Controller** → Handles API requests
-* **Service** → Business logic & validation
-* **Repository** → Database interaction using JPA
-* **Database** → SQLite for persistence
+* **Controller** – Handles API requests
+* **Service** – Business logic & validation
+* **Repository** – Database operations using JPA
+* **Database** – SQLite for persistence
 
 ---
 
 ## 🔐 Authentication & Authorization
 
 * JWT-based authentication (Bearer Token)
-* Role-based access control implemented using token claims
+* Role-based access control enforced in backend
+* Role extracted from token for every secured API
 
-### Roles
+### 👤 Roles & Permissions
 
-| Role    | Access                      |
-| ------- | --------------------------- |
-| ADMIN   | Full access (CRUD + delete) |
-| ANALYST | View records & dashboard    |
-| VIEWER  | Read-only access            |
+| Action        | ADMIN | ANALYST | VIEWER |
+| ------------- | ----- | ------- | ------ |
+| Create Record | ✅     | ❌       | ❌      |
+| View Records  | ✅     | ✅       | ✅      |
+| Update Record | ✅     | ❌       | ❌      |
+| Delete Record | ✅     | ❌       | ❌      |
+| Dashboard     | ✅     | ✅       | ✅      |
+| Create Users  | ✅     | ❌       | ❌      |
 
 ---
 
@@ -49,10 +53,10 @@ Client → Controller → Service → Repository → Database
 
 * Create, Read, Update, Delete records
 * Fields: `amount`, `type (CREDIT/DEBIT)`, `category`, `date`, `description`
-* Filtering:
+* Filter by:
 
-    * By category
-    * By type
+  * Category
+  * Type
 
 ### 📊 Dashboard Analytics
 
@@ -63,15 +67,15 @@ Client → Controller → Service → Repository → Database
 
 ### 🔐 Access Control
 
-* Only **ADMIN** can delete records
-* Role is securely extracted from JWT
-* Prevents unauthorized operations
+* Only ADMIN can delete records
+* Viewer cannot create records
+* Analyst has read + analytics access
 
 ### ⚠️ Validation & Error Handling
 
 * Input validation using annotations
 * Global exception handling
-* Meaningful error responses
+* Proper HTTP status codes
 
 ---
 
@@ -115,9 +119,9 @@ http://localhost:8080/swagger-ui.html
 
 ---
 
-## 🧪 How to Test (Swagger / Postman)
+## 🧪 Testing (Postman / Swagger)
 
-1. Call login API:
+1. Login:
 
 ```
 POST /auth/login?username=admin
@@ -139,13 +143,13 @@ Bearer <token>
 
 ```json
 {
-  "income": 1000,
-  "expense": 300,
-  "balance": 700,
+  "income": 10000,
   "categoryTotals": {
-    "Salary": 1000,
-    "Food": 300
-  }
+    "income": 10000,
+    "lunch": 1000
+  },
+  "balance": 9000,
+  "expense": 1000
 }
 ```
 
@@ -153,11 +157,11 @@ Bearer <token>
 
 ## 🚀 Key Highlights
 
-* Secure JWT authentication
+* JWT-based authentication
 * Role-based authorization
 * Clean layered architecture
 * Real-time financial analytics
-* Production-style backend design
+* Scalable backend design
 
 ---
 
@@ -169,4 +173,4 @@ Bearer <token>
 
 ## 📌 Note
 
-This project was developed as part of a backend assignment to demonstrate API design, data processing, and access control.
+This project was developed as part of a backend assignment to demonstrate API design, business logic, and access control.
