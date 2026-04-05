@@ -20,10 +20,10 @@ public class AuthController {
  @PostMapping("/login")
  public String login(@RequestParam String username){
 
-  // 🔥 fetch user from DB
+
   User user = userService.findByUsername(username);
 
-  // 🔥 generate token based on role
+
   return JwtUtil.generateToken(
           user.getUsername(),
           user.getRole().name()
